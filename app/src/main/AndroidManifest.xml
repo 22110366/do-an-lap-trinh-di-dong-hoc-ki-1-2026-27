@@ -16,6 +16,11 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Chat">
         <activity
+            android:name=".activities.MainActivity"
+            android:configChanges="locale|layoutDirection"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".activities.AuthActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
