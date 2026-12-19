@@ -1,5 +1,6 @@
 package vn.edu.course.chat.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
@@ -69,8 +70,15 @@ public class UserProfileActivity extends AppCompatActivity {
             binding.btnSendMessage.setVisibility(View.GONE);
         }
 
-        binding.btnSendMessage.setOnClickListener(v ->
-                Toast.makeText(this, getString(R.string.send_message_btn), Toast.LENGTH_SHORT).show());
+        binding.btnSendMessage.setOnClickListener(v -> {
+            Intent intent = new Intent(this, ChatActivity.class);
+            intent.putExtra("isGroup", false);
+            intent.putExtra("userId", userId);
+            intent.putExtra("userName", userName);
+            intent.putExtra("phoneNumber", phoneNumber);
+            startActivity(intent);
+            finish();
+        });
 
         binding.btnFriendAction.setOnClickListener(v -> handleFriendAction());
     }
